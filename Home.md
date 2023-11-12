@@ -1,1 +1,10 @@
 Welcome to the arch-enemies wiki!
+
+## Overview
+Here we collected information on how we plan on implementing our game, as well as the final versions of our game design ideas to be implemented.
+
+Arch Enemies is a combat-bridge building game where a fox tries to bridge the differences of the animals in the forest to save their home from invasive species. It involves convincing other animals to join your cause, building bridges using your allies to cross a flooded forest, and fighting an army of invasive animals.
+
+## Sections
+For each part of the game there are sections explaining the game design (and implementation?? Or is that the docs. Correct this if its wrong).
+
