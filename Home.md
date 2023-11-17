@@ -28,39 +28,39 @@ For each part of the game there are sections explaining the game design (and imp
 
 So, like this? Is everyone okay with that?
 
-.
-├── Arch-enemies
-│   ├── assets
-│   │   └── sprites
-│   │       ├── bridgepuzzle
-│   │       ├── combat
-│   │       ├── common sprites
-│   │       └── overworld
-│   ├── icon.svg
-│   ├── icon.svg.import
-│   ├── project.godot
-│   ├── scenes
-│   │   ├── _debug
-│   │   ├── game_scense
-│   │   ├── main.tscn
-│   │   └── menu
-│   └── src
-├── docs
-│   ├── coding_conventions.md
-│   ├── meeting_notes
-│   │   └── game_design_meetings
-│   │       └── 1_broad_concepts.md
-│   │   └── general_meetings
-│   │       └── 1_meeting_notes.md
-│   │   └── coding_meetings
-│   │   └── ui_asset_meetings
-│   └── README.md
-├── Asset-Collection
-│   ├── final-assets
-│   ├── README.md
-│   └── wip-assets
-├── LICENSE
-└── README.md
+`.`
+`├── Arch-enemies`
+`│   ├── assets`
+`│   │   └── sprites`
+`│   │       ├── bridgepuzzle`
+`│   │       ├── combat`
+`│   │       ├── common sprites`
+`│   │       └── overworld`
+`│   ├── icon.svg`
+`│   ├── icon.svg.import`
+`│   ├── project.godot`
+`│   ├── scenes`
+`│   │   ├── _debug`
+`│   │   ├── game_scense`
+`│   │   ├── main.tscn`
+`│   │   └── menu`
+`│   └── src`
+`├── docs`
+`│   ├── coding_conventions.md`
+`│   ├── meeting_notes`
+`│   │   └── game_design_meetings`
+`│   │       └── 1_broad_concepts.md`
+`│   │   └── general_meetings`
+`│   │       └── 1_meeting_notes.md`
+`│   │   └── coding_meetings`
+`│   │   └── ui_asset_meetings`
+`│   └── README.md`
+`├── Asset-Collection`
+`│   ├── final-assets`
+`│   ├── README.md`
+`│   └── wip-assets`
+`├── LICENSE`
+`└── README.md`
 
 
 
