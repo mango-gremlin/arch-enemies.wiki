@@ -25,13 +25,6 @@ For each part of the game there are sections explaining the game design (and imp
 - Conventions
 - Project Structure (planned)
 
-
-So, like this? Is everyone okay with that?
-
-
-
-So, like this? Is everyone okay with that?
-
 ```
 .
 ├── Arch-enemies
