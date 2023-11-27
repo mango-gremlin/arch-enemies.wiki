@@ -33,3 +33,4 @@
 - after completing the bridge: "you have outfoxed them"
 - when going over the bridge as the fox: "fox-trot over the bridge"
 - "tell no tails"
+- "keep up or drown"
