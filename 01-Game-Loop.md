@@ -4,9 +4,6 @@
 - Animals: 2 copies of each type, except snakes (only 1 copy)
 ![bridge_sketch](https://github.com/mango-gremlin/arch-enemies/assets/104799849/56eabb18-df83-46a5-b7b7-bb8f93effcda)
 
-## Overworld
-![overworld_sketch](https://github.com/mango-gremlin/arch-enemies/assets/104799849/15a7e384-fc9e-4759-9c1e-53db07ce5b1f)
-
 ## Card Combat
 - Deck: 2 copies of each animal, except fox (1 copy each) and snake (0 copies)
 - Own Hit Points: 100 
