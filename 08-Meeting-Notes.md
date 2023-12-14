@@ -97,10 +97,12 @@ Das Game-Design Team hat sich getroffen, um den großen Strukturwandel, dass Com
 >**Aus diesem Grund** sollte sie mehr aufteilen, sodass die Arbeit verteilt und am Ende schneller verarebeitet und gelöst werden kann. 
 
 
+
 >[!Warning] Wichtig | Delegieren von Aufgaben
 >Da es ein Kurs ist, bei welchem alle Personen teilhaben und aktiv beitragen möchten und sollten, ist es **wichtig, dass Deadlines und Aufgaben** eingehalten werden. 
 >
 >Sofern für Personen keine Zeit besteht, dann **sollten sie es kommunizieren**, sodass dann die Aufgaben entsprechend delegiert werden können 
+
 
 
 
@@ -121,6 +123,7 @@ Das Game-Design Team hat sich getroffen, um den großen Strukturwandel, dass Com
 >-> wie gut kann man Items sammeln / finden ? 
 >-> SInd Quests ( hole X ) satisfying oder so idk? 
 >-> ist die Insel groß genug / zu klein ? 
+
 
 Die Ziele aus [[125.08_meeting_overworld_20231211]] wurden nochmals kommuniziert.
 und besprochen.
