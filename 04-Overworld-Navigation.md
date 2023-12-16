@@ -1,5 +1,6 @@
 ## Tutorial Level
 **Goal: Introduce the Player to the mechanics and story**
+
 We start of right after the flood caused by a heavy storm. The protagonist is a fox. He is hanging onto the antlers of a stag along with some other animals. The flood drags them onto a boulder, not yet dislodged by the flood, with a small island nearby. The animals discuss and move aside their differences to build a bridge to nearby Island. At this point character motivation should be briefly established, at minimum the fox requires a motivation driving him (and hopefully the player) forward. We are in the first bridge level:
 
 ![First Level](https://github.com/mango-gremlin/arch-enemies/assets/65815628/c5c7ef8d-4a59-4833-84b8-5ed7009ba0da)
