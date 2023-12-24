@@ -7,8 +7,38 @@ With that addition it is possible for the devs to understand and interact with o
 
 **Below** the different interfaces are defined and explain which information they provide: 
 
+### | Interaction with POI | 
 
-### | Interaction Interfaces: 
+It is desired to have interactions within the world that are easy to place, modify and populate with data. 
+Hence we created a structure where a general "interaction Area" is introduced of which each possible Interaction ( Bridge, NPC, Item ...) is placed on top. 
+
+This means we have the following structure: 
+```
+interactionspot <--- bridge interaction =
+^ ^
+|-|-- item interaction
+  |--- npc interaction 
+```
+
+Whenever an entity is now interacting with one of the **interactionareas** they ought to use `active_interaction.interact_with_area()`
+This request is then forwarded to `interactionspot` where according to the attached type (the parent inheriting this interaction spot) this function will query the corresponding data from its parent and return an **instance of InteractionValue**: 
+This object is denoted by the following structure: 
+
+    InteractionType --> used to handle querying data from this object
+    Dictionary Of Values: --> differs with every interaction type and thus depends on this information
+        "key" : value, 
+        ... 
+        
+
+**Important !**: 
+Because the data within the dictionary differs based on the retrieved InteractionType it could be difficult to **reason about its content** in some scenarios. 
+It requires the implementing side to **pattern match** against the InteractionType to reduce wrong key-queries. 
+
+Below the different interfaces and what those will return upon interaction are listed: 
+
+#### |  Interaction | 
+
+#### | Bridge Interaction | 
 
 Upon interaction with a bridge-area one gets the following structure:
 
