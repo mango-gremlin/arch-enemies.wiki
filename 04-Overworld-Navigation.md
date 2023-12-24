@@ -1,3 +1,31 @@
+# | Overworld | 
+
+## | Implementation | 
+We ought to define / document and explain the usage for our provided interfaces within the project. 
+With that addition it is possible for the devs to understand and interact with other parts of our code accordingly while _hopefully_ reducing the time to understand or even look at the implementation itself. 
+
+
+**Below** the different interfaces are defined and explain which information they provide: 
+
+
+### | Interaction Interfaces: 
+
+Upon interaction with a bridge-area one gets the following structure:
+
+Object of InteractionValue containing:
+
+    InteractionType.BRIDGE --> to handle interaction accordingly
+    Dictionary Of Values:
+        "bridge_edge" maps to --> Object of BridgeEdge to represent the bridge in graph
+        "text" maps to --> String containing information about level ( like s small description )
+        "issolved" --> Boolean denoting whether bridge-level was solved already or not
+
+With those information the player could then continue to interact with this area, as in entering the level or not.
+
+
+
+---
+
 ## Tutorial Level
 **Goal: Introduce the Player to the mechanics and story**
 
