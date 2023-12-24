@@ -9,9 +9,9 @@ Arch Enemies is a combat-bridge building game where a fox tries to bridge the di
 
 As the **save-management** is still under construction and we are likely going to change and enhance it, it is necessary to **delete the local save file after fetching a new release**. 
 
-Under Linux this can be found under: 
-`./local/share/godot/app_userdata/Arch-Enemies/arch-enemies.json` 
-For Windows its somehwere similar 
+The following paths denote a possible directory where the save files are stored: 
+**Linux**: `./local/share/godot/app_userdata/Arch-Enemies/arch-enemies.json` 
+**Windows**: `c:\users[user]\AppData\Roaming\Godot\app_userdata[name of the Godot project]` 
 
 # Plans for using the Wiki
 - include issues when revolved in the corresponding sections
