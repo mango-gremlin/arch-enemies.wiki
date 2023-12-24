@@ -5,6 +5,14 @@ Here we collected information on how we plan on implementing our game, as well a
 
 Arch Enemies is a combat-bridge building game where a fox tries to bridge the differences of the animals in the forest to save their home from invasive species. It involves convincing other animals to join your cause, building bridges using your allies to cross a flooded forest.
 
+# <<-- IMPORTANT -->> 
+
+As the **save-management** is still under construction and we are likely going to change and enhance it, it is necessary to **delete the local save file after fetching a new release**. 
+
+Under Linux this can be found under: 
+`./local/share/godot/app_userdata/Arch-Enemies/arch-enemies.json` 
+For Windows its somehwere similar 
+
 # Plans for using the Wiki
 - include issues when revolved in the corresponding sections
 
