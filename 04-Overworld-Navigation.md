@@ -38,9 +38,16 @@ Below the different interfaces and what those will return upon interaction are l
 
 #### |  Interaction | 
 
-#### | Bridge Interaction | 
+#### | Item Interaction | 
 
-Upon interaction with a bridge-area one gets the following structure:
+    InteractionType.ITEM --> to handle interaction accordingly
+    Dictionary Of Values:
+        "item" maps to --> Item.ItemType --> 
+            if the item was received ( condition met ) retrieves one of the possible items 
+            else returning Item.ItemType.NONE --> to signal no item was obtained 
+        "text" maps to --> String containing information about item ( can be shown in dialogue box )
+
+#### | Bridge Interaction | 
 
 Object of InteractionValue containing:
 
@@ -52,7 +59,18 @@ Object of InteractionValue containing:
 
 With those information the player could then continue to interact with this area, as in entering the level or not.
 
+#### | NPC Interaction | 
 
+
+Object of InteractionValue containing:
+
+    InteractionType.NPC --> to handle interaction accordingly
+    Dictionary Of Values:
+        "npc_id" maps to --> denotes the npc interacted with **required by dialogue_system** 
+        "reward" maps to --> Object of either AnimalType or ItemType (depending on the set reward-type for this npc) 
+            if reward was not met yet ( no quest available **or** quest not done yet ) return: 
+            -> ItemType.NONE --> signaling nothing obtained 
+            -> else if quest_solved: AnimalType / ItemType 
 
 ---
 
