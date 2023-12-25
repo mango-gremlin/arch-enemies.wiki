@@ -18,6 +18,14 @@ You have to set the according amount of **bridge elements** to connect the two i
 To block the actual path ( movement wise) you have to **adjust the size of the collision-shape that ought to roughly cover the bridge itself
 
 **As of now its still complicated or not a simple drag and drop system, however one could potentially implement it soon.** 
+**ISSUES** with that: 
+- linking two bridge-parts to contain the same child parts 
+	- **can be solved** by creating new node which contains those (( and links them accordingly))!
+- implementing a bridge connection requires one to 
+	- set two individual bridge-elements  ( and set their ids to be the same)
+	- adding a child-node which contains the collision ( which also ought to be shaped!)
+	- updating the amount of bridge-parts and positioning them correctly to connect the island 
+
 #TODO ought to be improved
 
 
