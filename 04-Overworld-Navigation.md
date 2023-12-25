@@ -19,6 +19,7 @@ To block the actual path ( movement wise) you have to **adjust the size of the c
 
 **As of now its still complicated or not a simple drag and drop system, however one could potentially implement it soon.** 
 **ISSUES** with that: 
+
 - linking two bridge-parts to contain the same child parts 
 	- **can be solved** by creating new node which contains those (( and links them accordingly))!
 - implementing a bridge connection requires one to 
