@@ -1,4 +1,4 @@
-##Basic Idea
+## Basic Idea
 Instead of using a loose system, where a grid is the back but not actually a node, this uses the grid as an actual node. Consequently we have the following structure. 
 
 <img width="129" alt="Grid Structure" src="https://github.com/mango-gremlin/arch-enemies/assets/65815628/9c4a9d0b-494f-41ac-89c3-e7ee72f3b1c4">
@@ -36,7 +36,7 @@ Important is that we can later use Names to identify the Tiles, this is currentl
 
 This should explain how we generate and the fill the grid.
 
-##Dragging Animals
+## Dragging Animals
 Dragging Animals is the hardest part. Godot has a build in drag-and-drop function that is somewhat tedious to work with, however it is what we have, so we will work with it. To get a basic intution I recommend the following video: 
 
 https://www.youtube.com/watch?v=dZYlwmBCziM
@@ -91,7 +91,7 @@ Which at this point is just a repeat of the coloring. It works identically. The 
 
 There is one minor bug with this implementation, that being that drags that are stopped without a legal drop-zone, cause the display to not return. This can be fixed, but is somewhat tedious because the drag-and-drop functions are not easy to use. With that we have the dragging and droping fully defined.
 
-##Reset and Go Back
+## Reset and Go Back
 Finally we would like to reset all animals or return to a previous layout. This is essentially done with save states. I honestly believe that this will be subject to change so I will not explain it in great detail. In essence we safe the starting grid, then whenever we change the grid we safe the previous version in a list of safe state and track in which state we are. Because having an infinite amount of save states would be a problem, both
 in impementation and because of memory, we are limited to 10 save states. Here is the reset:
 
@@ -103,11 +103,11 @@ When we want to reset we simply empty the list of safe states and then return to
 
 When we want to get the previous state we simply call it from the list of saved states, importantly we have some fail safes here to avoid wrong calls. These both work fine, but currently if one has returned to the maximum amount of previous states it can go no further. This might not be optimal. It might be worth trying to see if more save states slow down the game to much.
 
-##Player
+## Player
 Currently the player is not implemented, but this is not hard and should work the same as on a soft grid.
 
-##Rotation and Mirror
+## Rotation and Mirror
 This is also easy to implement. In essence you would just have to add to data in what rotation mode you are and then apply the appopiate check in is_allowed and update_grid.
 
-##Swap between Grid and Jump
+## Swap between Grid and Jump
 Essentially this would work the same as in a soft grid.
