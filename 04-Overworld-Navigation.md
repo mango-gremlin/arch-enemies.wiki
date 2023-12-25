@@ -1,5 +1,28 @@
 # | Overworld | 
 
+## | Creating Elements in World | 
+The following section denotes a description on how to add new elements in our overworld. Those are primarily: 
+- Bridges 
+Item interaction s 
+npcs 
+and general decoration for the overworld itself. 
+
+### | Bridge Elements | 
+
+**How this works**:
+You create an **instance of the bridge-connection**
+- **set** the starting_id = (the island this starts from)
+- **set** the destination_id = (the island this ends at) 
+
+You have to set the according amount of **bridge elements** to connect the two island **visually**.
+To block the actual path ( movement wise) you have to **adjust the size of the collision-shape that ought to roughly cover the bridge itself
+
+**As of now its still complicated or not a simple drag and drop system, however one could potentially implement it soon.** 
+#TODO ought to be improved
+
+
+
+
 ## | Implementation | 
 We ought to define / document and explain the usage for our provided interfaces within the project. 
 With that addition it is possible for the devs to understand and interact with other parts of our code accordingly while _hopefully_ reducing the time to understand or even look at the implementation itself. 
