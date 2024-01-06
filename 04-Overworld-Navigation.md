@@ -106,7 +106,7 @@ Object of InteractionValue containing:
 
 ---
 
-## Tutorial Level
+## Tutorial Level (OLD)
 **This is old, see Story**
 
 **Goal: Introduce the Player to the mechanics and story**
