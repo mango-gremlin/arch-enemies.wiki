@@ -14,8 +14,9 @@ see interacting with animals
 - bear, if there is time at the end (item: honey)
 
 ## Overall Layout
-![[Pasted image 20240103153553.png]]
-where B is implemented after everything else is done OR just left blank
+![Pasted image 20240103153553](https://github.com/mango-gremlin/arch-enemies/assets/104830903/718c9881-be0b-47f4-b927-f204ff834cf4)
+A is where all the animals are
+B is left blank
 
 1. first level, tutorial
 2. get hazelnut for squirrel (vertical level)
@@ -28,11 +29,10 @@ where B is implemented after everything else is done OR just left blank
 - B: uses those mechanics further
 - optional levels for interesting game design / hard levels
 
-<div style="page-break-after: always;"></div>
 
 ## Beginning Cutscene/Inciting Incident
 
-![[Arch_Eemies_Start1.excalidraw|300]]
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/b450ae28-b5ab-424e-8984-ae4e0b406931)
 
 -> fox lands on a small island and needs to get back to the island with the first level
 
@@ -94,7 +94,35 @@ after cutscene
 - then get invited into the free NUT society, or freeNUTters
 - NUT: New Union of Truth
 
-![[Squirrel_NPCs]]
+##### Ol‘ Nutter
+- **Occupation**: Conspiracy Theorist, Nutjob
+- **Personality**: Insane, paranoid, literally nuts. After recruitement, calls every other animal a potential double-agent for the frogs, is actually completely right about Toadally Anonymous. 
+- **Recruitment**: Needs to be convincing that the whole frog/beaver situation is *the* conspiracy to be concerned about. Either through perfect dialogue choices or quest.
+- **Quest**: Find evidence of the conspiracy
+	- small puzzle in low water, lots of frogs there. Item is some note of frog A to frog B
+
+##### Courier Ratatosk, or Courier of the Ratatosk Express
+- **Occupation**: Courier, brings messages from animals to each other
+- **Personality**: Prone to panic, always in a hurry, but always wants to be helpful
+- **Recruitment**: When mentioning the beavers, panicks and realizes done letters to them are overdue. You can help deliver some letters, then it will join you.
+- **Quest**: Deliver letters (speak to) 2 animals, including snake.
+- **Note**: Based on Ratatoskr, squirrel in norse mythology that carries messages/gossip from Nidhoggr to the Eagles on Yggdrasil. Name can be changed ofc
+
+##### Inspector McAcorn of Nutshire
+- **Occupation**: Investigator, currently searching for its own stash of nuts
+- **Personality**: Posh and a bit condescending, but *very* confused about its current case. Easily intrigued in any mystery, wants to help. 
+- **Recruitment**: Wants to help the fox's case, because it sounds like an interesting case, but *really* needs to wrap up its current case. 
+- **Quest**: Help solve the Investigator's current case: Find the **Stash of Nuts** (despite the Investigator not wanting any help)
+	- can get clues via dialogue
+	- either in overworld, or after a small vertical puzzle
+- **Note**: name can/should be improved, not too happy with that
+
+##### Marshal Marmot
+- **Occupation**: Ruler of a large squirrel nest (Dreyvian Republic), Marshal of some tree squirrels
+- **Personality**: Arrogant, think itself a genius beyond compare. Paranoid that other animals will invade its republic
+- **Recruitment**: Offers to lend some "troops" (squirrels) as reinforments for the fox's army, but only after being conviced of the serious threat the frogs pose to his republic. Other squirrels can hide in trees, but the marmot will have its "palace" flooded. After dialogue, needs its Quest fulfilled
+- **Quest**: Prove your worth by completing one major bridging. 
+- **Note**: Marmots are technically squirrels, and the sound similar to Marmont (French General), hence the name
 
 #### Deer
 after cutscene
@@ -150,6 +178,16 @@ after the "cutscene"
 # Level Layouts
 
 Level Layouts and number of suggested animals can be changed at any time & is only a suggestion - if any of these obviously dont work, feel free to change.
+
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/a658862a-f1c2-4c3f-ab97-7caaec6c64c3)
+
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/751b5359-4aaf-4778-8d3f-4d03eb68cb8c)
+
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/54967fa9-b55e-46d2-baf5-eadaf5fd7248)
+
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/5625974a-295d-4902-b1ed-830a07448508)
+
+![image](https://github.com/mango-gremlin/arch-enemies/assets/104830903/4f1dd8a9-6a3c-4401-9ab6-7575b49e1fcc)
 
 ---
 *old:*
