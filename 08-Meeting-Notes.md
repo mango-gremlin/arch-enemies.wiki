@@ -150,3 +150,140 @@ Die Ausführung dazu findet sich in #145, wo Evelyn weitere Ideen formuliert hat
 
 Haben ihre Tasklist, die von ihnen abgearbeitet und gelöst wird.
 Diese sollten / werden dann nach und nach ins Spiel übernommen.
+
+---
+---
+
+# | Meeting on **2024.01.11** |
+
+## Overview 
+Es handelt sich um das erste Meeting nach dem vorletzten Zusammentreffen mit den Organisator\*innen. 
+Wir haben ein letztes Feedback erhalten und wollen dies in unseren Zeitplan von 4 Wochen einplanen / setzen. 
+
+---
+
+## Plan | 
+
+1. Oberflächlich die Ziele anpeilen, die wir erledigen / erreichen wollen
+2. Issues betrachten, die noch eingebracht werden müssen 
+3. Issues erstellen, die unsere neuen Ziele einsetzen / tracken 
+	1. Timeline setzen, für die Features, die wir benötigen
+	2. diese wöchentlich validieren // notieren
+
+---
+
+### | Ziele für finalen Prototype |
+
+**Overworld**: 
+- Brücken dynamisch erstellen bzw automatisch erstellen lassen. 
+- Dialog-System -> muss auf neusten Stand gebracht werden, gemäß aktueller main-Version
+- Tile-Set collision 
+	- also brücken-thing dazu 
+- Ui - Inventar 
+- _convey information from bridge-level_
+- save(management) eventuell 
+- indicators 
+	- for finding items in the overworld (making it not too obvious)
+	- icon for indicating a bridge 
+	- (optional )
+	- npc for showing you all the active quests 
+		- should contain a specific id that will be updated instead of the overworld 
+		- its dialogue contains all the information ( active quests) 
+		- if this is empty than we have resolved those quests 
+**Bridge**: 
+- inventory --> ready for review 
+	- removing animals and restoring state of inventory 
+- frog as hazard --> adapting 
+- overhaul the ui for bridges ( and possibly overworld)
+	- inventory 
+	- buttons 
+	- pause menu 
+	- goal menu 
+	- 
+- pause menu 
+- (optional, once highest priority is resolved) flipping animals  
+- **dynamic grid size**
+- **Integration** between both playable aspects
+
+
+>[!Tip] Information
+
+---
+
+We went through the **issues** for both overworld / ui / bridges and marked those done **that are outdated / not necessary anymore**
+- those that won't be worked on were either **closed** 
+- optional **on-ice**
+- 
+- 
+
+---
+
+### Sound Effects |
+- start screen music ( subtle / ambient)
+	- at first only one _also for different levels_ used! 
+- _if we have further time we could add separate tracks_ to each scene
+
+**overworld**
+- sound whenever one speaks with an animal (specific to its type basically)
+- walking
+- quest activated 
+- quest solved
+
+**bridges**:
+- whenver picking up an animal, play the sound of it once 
+- jump sound 
+- walking
+- sound upon dying 
+- victory music
+- _haptic sound_ for taking item from inventory
+
+---
+### Level Implementation
+
+Goal: 
+- first level
+- third and fourth level from given concept
+
+overworld implementation: done by **glenn**
+
+Levels should be done in groups of 3:
+- those people should **meet in person**
+- at least one game-design person should be part of it (currently managed by **aylin**)
+
+Current grouping:
+- Ui / assets: **Katja, Raffael**
+- sound effects: **Marcel,Adam**
+- level design / implementation: **Aylin, tba** 
+- overworld 
+
+before splitting up ( within 2 weeks likely): 
+implementing rest of bridges: Adam, Kirian, Aylin, Marcel
+implementing rest of overworld: Simon, Evelyn 
+
+---
+
+## | Deadlines | 
+
+Our **internal deadline** is the **28.01.2024** 
+Presentation is on the: **06.02.2024**
+
+Week until: 14.01.2024
+- paul should review his pr 
+- updated issues for both bridges and overworld should be shared / given 
+	- 
+- glenn review change in overworld
+- glenn updating y-sort in overworld implementation
+
+At the end of **21.01.2024**: 
+- all **issues should be done** 
+	- both for overworld and bridges
+- groups for further development should be established
+- **playtesting** of our current version should be done 
+
+**after** playtests have been done and evaluated: 
+- gather feedback and add this to our implementation 
+- we have ~ 1 **week for that** 
+- furthermore: **music / sound** should be added and ( mostly ready)
+
+
+on the **28.01.2024** and on-going we should start establishing our **presentation**, meaning
