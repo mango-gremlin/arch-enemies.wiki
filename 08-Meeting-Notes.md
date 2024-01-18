@@ -11,7 +11,7 @@ Below is a list of those protocols of each meeting.
 
 ---
 
-# || Meeting 2023 | 12 | 14 
+# | High Court | 2023-12-14 
 Anwesend: 
 - Marcel 
 - Glenn 
@@ -154,7 +154,7 @@ Diese sollten / werden dann nach und nach ins Spiel übernommen.
 ---
 ---
 
-# | Meeting on **2024.01.11** |
+# | Meeting | 2024.01.11 
 
 ## Overview 
 Es handelt sich um das erste Meeting nach dem vorletzten Zusammentreffen mit den Organisator\*innen. 
@@ -287,3 +287,69 @@ At the end of **21.01.2024**:
 
 
 on the **28.01.2024** and on-going we should start establishing our **presentation**, meaning
+
+---
+
+# | High court | 2024-01-18
+
+---
+
+## Overview 
+
+Wir müssen folgende Dinge organisieren: 
+- Playtest 
+- Feedback der Playtests
+- Organisation der Präsentation
+
+---
+
+### Exportieren des Spiels |
+
+should be relatively easy and can then be shipped to the people testing it. 
+Furthermore It should be tested shortly before sunday ( deadline for submitting / sharing to the play testing people ).
+
+This could be shared as "release" on github for ease of access for people.
+
+Playtesting should be done the following: 
+- at least one person ought to be talked to 
+
+
+### | Playtesting | 
+
+Progress until now:
+>[!Tip] Progress of implementation can be seen on branch "final_overworld_and_bridge" -> [link to branch](https://github.com/mango-gremlin/arch-enemies/tree/feature/final_overworld_and_bridge)
+
+- Level are done mostly ( the bridge-level to play)
+	- was done quick / easy
+	- minor playtesting done already, for balancing reasons
+- over-world almost redrawn by now 
+	- the rest will be linked 
+
+## | Implementation | 
+
+**to be done**:
+
+**Bridges**:
+- could've done better -> automatically tiling the background ( for the bridge level) \< was automatically pasted in final version now, see **final_overworld_and_bridge** \>
+- menu / Ui will be implemented and incorporated later
+- short "tutorial" slides that are presented and show the usage / capabilities of an **animal** mostly visually! 
+- maybe refactoring / reimplementing the bridge scene according to "paul / adam"s refactoring program 
+
+>[!Important] Refactoring 
+>Refactoring, if done, should not require us to change / redo some implementation. 
+>So it should, well, be the literal definition of refactoring "changing the implementation without changing the observable behavior in **any given context**"
+>
+>
+
+As discussed before, we settled that the second branch of the reimplementation will likely not be implemented / merged to our main-branch anymore. 
+
+We could _in the presentation_ mention this new implementation that is in development and fixes several issues / problem.
+--> one could consider it for the future development of the game itself ( if considered to present it for a publisher so to say).
+
+**Overworld**: 
+- most things were added and are functional
+- it remains **optional** for the overworld to obtain a _save management_ --> future project.
+- ui elements / assets ought to be added too
+
+---
+
