@@ -27,12 +27,13 @@ For each part of the game there are sections explaining the game design (and imp
 
 - Story - the story of the game
 
-## Speedruns Leaderboard
+## 100% Speedruns Leaderboard
 
 
 | # | Player | Best Time |
 | ---- | ---- | ---- |
 | 1 | UnBEElievable | 03:57.95 |
+| 2 | Gans Anonym | 05:12:73
 
 ## Implementation
 
