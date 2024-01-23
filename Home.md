@@ -32,8 +32,9 @@ For each part of the game there are sections explaining the game design (and imp
 
 | # | Player | Best Time |
 | ---- | ---- | ---- |
-| 1 | UnBEElievable | 03:57.95 |
-| 2 | Gans Anonym | 05:12:73
+| 1 | Gans Anonym | 02:49.99 |
+| 2 | UnBEElievable | 03:57.95 |
+| 3 | Gans Anonym | 05:12:73 |
 
 ## Implementation
 
