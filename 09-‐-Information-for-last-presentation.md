@@ -12,7 +12,9 @@ mögliche Struktur Vortrag:
 3. kurzes Feedback der Playtester einbringen und damit zeigen, was gut war / ist 
 4. ( video showcasing, run in the background) --> **währenddessen wird der Gameplay-Loop dargestellt** 
 5. Highlights unseres Spiels
+
 **2 Herausforderung**:
+
 1. Sound 
 2. Assets / artwork 
 3. Technical Aspects  --> Implementation, Schwierigikeiten
@@ -20,6 +22,7 @@ mögliche Struktur Vortrag:
 	- easy creation of new levels
 	- complete story 
 	- different biomes
+
 **3 Teamaufteilung** ( should not be the strongest part) ( like 2 min at most)
 1. Team-aufteilung
 	1. Struktur innerhalb dieser
