@@ -4,7 +4,7 @@
 The following section denotes a description on how to add new elements in our overworld. Those are primarily: 
 - Bridges 
 Item interaction s 
-npcs 
+NPCs 
 and general decoration for the overworld itself. 
 
 ### | Bridge Elements | 
@@ -14,17 +14,17 @@ You create an **instance of the bridge-connection**
 - **set** the starting_id = (the island this starts from)
 - **set** the destination_id = (the island this ends at) 
 
-You have to set the according amount of **bridge elements** to connect the two island **visually**.
-To block the actual path ( movement wise) you have to **adjust the size of the collision-shape that ought to roughly cover the bridge itself
+You have to set the according amount of **bridge elements** to connect the two islands **visually**.
+To block the actual path (movement wise) you have to **adjust the size of the collision-shape that ought to roughly cover the bridge itself
 
-**As of now its still complicated or not a simple drag and drop system, however one could potentially implement it soon.** 
+**As of now it's still complicated or not a simple drag and drop system, however one could potentially implement it soon.** 
 **ISSUES** with that: 
 
 - linking two bridge-parts to contain the same child parts 
-	- **can be solved** by creating new node which contains those (( and links them accordingly))!
+	- **can be solved** by creating new node which contains those ((and links them accordingly))!
 - implementing a bridge connection requires one to 
-	- set two individual bridge-elements  ( and set their ids to be the same)
-	- adding a child-node which contains the collision ( which also ought to be shaped!)
+	- set two individual bridge-elements  (and set their ids to be the same)
+	- adding a child-node which contains the collision (which also ought to be shaped!)
 	- updating the amount of bridge-parts and positioning them correctly to connect the island 
 
 #TODO ought to be improved
@@ -42,7 +42,7 @@ With that addition it is possible for the devs to understand and interact with o
 ### | Interaction with POI | 
 
 It is desired to have interactions within the world that are easy to place, modify and populate with data. 
-Hence we created a structure where a general "interaction Area" is introduced of which each possible Interaction ( Bridge, NPC, Item ...) is placed on top. 
+Hence, we created a structure where a general "interaction Area" is introduced of which each possible Interaction (Bridge, NPC, Item ...) is placed on top. 
 
 This means we have the following structure: 
 ```
@@ -52,7 +52,7 @@ interactionspot <--- bridge interaction =
   |--- npc interaction 
 ```
 
-Whenever an entity is now interacting with one of the **interactionareas** they ought to use `active_interaction.interact_with_area()`
+Whenever an entity is now interacting with one of the **interaction areas** they ought to use `active_interaction.interact_with_area()`
 This request is then forwarded to `interactionspot` where according to the attached type (the parent inheriting this interaction spot) this function will query the corresponding data from its parent and return an **instance of InteractionValue**: 
 This object is denoted by the following structure: 
 
@@ -86,10 +86,10 @@ Object of InteractionValue containing:
     InteractionType.BRIDGE --> to handle interaction accordingly
     Dictionary Of Values:
         "bridge_edge" maps to --> Object of BridgeEdge to represent the bridge in graph
-        "text" maps to --> String containing information about level ( like s small description )
+        "text" maps to --> String containing information about level (like a small description)
         "issolved" --> Boolean denoting whether bridge-level was solved already or not
 
-With those information the player could then continue to interact with this area, as in entering the level or not.
+With that information the player could then continue to interact with this area, as in entering the level or not.
 
 #### | NPC Interaction | 
 
@@ -98,8 +98,8 @@ Object of InteractionValue containing:
 
     InteractionType.NPC --> to handle interaction accordingly
     Dictionary Of Values:
-        "npc_id" maps to --> denotes the npc interacted with **required by dialogue_system** 
-        "reward" maps to --> Object of either AnimalType or ItemType (depending on the set reward-type for this npc) 
+        "npc_id" maps to --> denotes the NPC interacted with **required by dialogue_system** 
+        "reward" maps to --> Object of either AnimalType or ItemType (depending on the set reward-type for this NPC) 
             if reward was not met yet ( no quest available **or** quest not done yet ) return: 
             -> ItemType.NONE --> signaling nothing obtained 
             -> else if quest_solved: AnimalType / ItemType 
@@ -115,13 +115,13 @@ We start of right after the flood caused by a heavy storm. The protagonist is a 
 
 ![First Level](https://github.com/mango-gremlin/arch-enemies/assets/65815628/c5c7ef8d-4a59-4833-84b8-5ed7009ba0da)
 
-The level is the first introduction to bridge building. There is only a simple static hazards that, in this case, forces the player to stay low in the beginning before building high. Given the stag as the initial animal this makes the player not take the most obvious path of going high first. Because of the sudden verticality at the end the player should ideally need to rotate one of the animals. After the this the player should be familiar with **Basic Hazards**, **Rotation** and **Trial and Error** as a mechanic. We should eschew tutorial messages, our game is not complicated and it is additional overhead.
+The level is the first introduction to bridge building. There is only a simple static hazard that, in this case, forces the player to stay low in the beginning before building high. Given the stag as the initial animal this makes the player not take the most obvious path of going high first. Because of the sudden verticality at the end the player should ideally need to rotate one of the animals. After the this the player should be familiar with **Basic Hazards**, **Rotation** and **Trial and Error** as a mechanic. We should eschew tutorial messages, our game is not complicated and it is additional overhead.
 
 With the bridge the small group arrives on a small Island. There are other animals here that have fled. The Island has the following layout:
 
 ![First Island](https://github.com/mango-gremlin/arch-enemies/assets/65815628/eb98b902-91f0-4fd5-9b34-c4338e2a2171)
 
-Upon arrival on the Island Animals are spotted at B. They are first and foremost hungry and need food, with the current group Fox & Friends need more animals to advance to further islands. Thus they turn to A, a large and old Tree, at the top some polypore mushrooms grow from the tree, they need to retrieve them. This introduces the second level:
+Upon arrival on the Island Animals are spotted at B. They are first and foremost hungry and need food, with the current group Fox & Friends need more animals to advance to further islands. Thus, they turn to A, a large and old Tree, at the top some polypore mushrooms grow from the tree, they need to retrieve them. This introduces the second level:
 
 ![Second Level](https://github.com/mango-gremlin/arch-enemies/assets/65815628/863ccd2d-14e9-49d4-8b10-8b4514502753)
 
@@ -133,7 +133,7 @@ At this point the core gameplay loop is established Levels 2-4 allow, with 4 bei
 
 Further additional social mechanics can be implemented in the next recruitment. Some Animal might require **Persuasion** which might be bridge game of its own were the food/items are used to build a verbal bridge, which are consumed after the level is done. Some Animals cannot be in the "Party" at the same time **Limiting Animal Selection**, for example cat and mice, because they might eat on another. This are far from implementation and are thus purely speculation.
 
-Lastly after all the animal are united, i.e. after Level 3, the animals should go North. But they have the option of going South for an optional island. This introduces the concept of **Optional Content** into the game. Bridge 5 should be very challenging for the given selection, but not impossible so that the player fully grasps this concepts, consequently the rewards should be something highly useful.
+Lastly after all the animals are united, i.e. after Level 3, the animals should go North. But they have the option of going South for an optional island. This introduces the concept of **Optional Content** into the game. Bridge 5 should be very challenging for the given selection, but not impossible so that the player fully grasps this concept, consequently the rewards should be something highly useful.
 
 ## Gameplay Loop
 * Navigate the island, and resolve encounters: bridge puzzles, NPCs with dialogue, item exchange
