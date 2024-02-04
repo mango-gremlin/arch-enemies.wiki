@@ -4,11 +4,11 @@ Instead of using a loose system, where a grid is the back but not actually a nod
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/daffe1be-1fc7-4a52-ab63-30ad08e13f45)
 
 
-Essentially every node grows out of the Grid, which is a Tilemap. Even the player is part of the grid. Essentially the grid serves as the gate-keeper tracking what is happening within the level. Therefore let's examine how we set up a level. On ready we call:
+Essentially every node grows out of the Grid, which is a TileMap. Even the player is part of the grid. Essentially the grid serves as the gatekeeper tracking what is happening within the level. Therefore, let's examine how we set up a level. On ready we call:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/544a1a78-4e7b-402b-b81e-535a5f9a9ab8)
 
-The first part initalized the save states, they are not immediately important. Afterwards, we initalize the actual grid. With the nested for loop. At this point, it is important to speak about the structure of the TileMap and our Grid Array. All 2-dimensional objects are addressed in Godot in the following way:
+The first part initialized the save states, they are not immediately important. Afterwards, we initialize the actual grid. With the nested for loop. At this point, it is important to speak about the structure of the TileMap and our Grid Array. All 2-dimensional objects are addressed in Godot in the following way:
 
 <img width="297" alt="map" src="https://github.com/mango-gremlin/arch-enemies/assets/65815628/294b2e52-e265-48a5-8847-b516cdef38e6">
 
@@ -57,13 +57,13 @@ We have a parent control node, which allows us to align the nodes beneath it. Th
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/d9a33394-669d-4460-8e23-5c725fca0e57)
 
 After checking for the right conditions and if the inventory still contains the requested animal, we need to do a couple of things.
-First, we need to send a signal to get the current grid. This is send to the parent "Grid" which just transfers the current grid, which is then saved. Secondly, we have to signal that we are currently dragging, this shows the forbidden and allowed zones, more on that later. Then we have to collect the data we have to store. 
+First, we need to send a signal to get the current grid. This is sent to the parent "Grid" which just transfers the current grid, which is then saved. Secondly, we have to signal that we are currently dragging, this shows the forbidden and allowed zones, more on that later. Then we have to collect the data we have to store. 
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/b6351657-c35f-4e97-84f6-9856cfa3c190)
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/a978fa36-4a76-4bc7-9449-42ab8a7c8342)
 
-We store two things, the texture of our TRect and its Tooltip. We use the Tooltop to identify which animal we have. Because this identifier is a String we have to be careful in defining it precisely. With the texture and the animal information, we can create the Preview. The Preview is the image displayed while dragging. That's about it for the get_drag_data. There is currently not much we need to know, but we can expand this in the future if the need arises.
+We store two things, the texture of our TRect and its Tooltip. We use the Tooltop to identify which animal we have. Because this identifier is a String, we have to be careful in defining it precisely. With the texture and the animal information, we can create the Preview. The Preview is the image displayed while dragging. That's about it for the get_drag_data. There is currently not much we need to know, but we can expand this in the future if the need arises.
 
 Now we need to define the `can_drop_data()` function:
 
@@ -93,41 +93,41 @@ Which at this point is just making every found cell of these types invisible. Th
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/ffdf7a7e-2d2b-4616-a08c-66b28ed12609)
 
 ## Assign initial zones
-When the grid is first inititalized, it checks every square if its placement relevant. This includes:
+When the grid is first initialized, it checks every square if its placement relevant. This includes:
 - `HAZARD`: Checks if tile is in the tileset for hazards, then adds it to `FORBIDDEN`.
 - `ALLOWED`: Checks if tile is in the tileset for ground tiles, and the tile above it not in any tileset, or decoration, then assigns the above grid square to `ALLOWED`.
 - `SIDE`: Checks if the tile is in the tileset for ground tiles, and the tile to the left/right is not in any tileset, or decoration, then assigns the left/right grid square to `SIDE`.
-- `BOTTOM`: Checks if the tile is in the tileset for ground tiles, and the tile under it is not in any tileset, or decoration, then assings the bottom grid square to `BOTTOM`.
-- `SHALLOW`: Checks if the tile is in the tileste for water tiles, and the tile above is is not in any tileset, or decoration, and the tileset below is in the ground tileset. Then assigns the current square to `SHALLOW`. 
+- `BOTTOM`: Checks if the tile is in the tileset for ground tiles, and the tile under it is not in any tileset, or decoration, then assigns the bottom grid square to `BOTTOM`.
+- `SHALLOW`: Checks if the tile is in the tileset for water tiles, and the tile above is is not in any tileset, or decoration, and the tileset below is in the ground tileset. Then assigns the current square to `SHALLOW`. 
 
 As we also want to prevent the player starting inside an animal, we must assign the tiles surrounding the player to FORBIDDEN, which is also done during the `_ready()` function. As this requires converting pixels to grid squares, this is sometimes slightly inaccurate to the expected result. The only solution to this problem and dragging the fox in the editor to a better spot. 
 
-Additionally, for every tile marked as water or hazard, a 11x11 collision shape is spawned on them, connecting to the player, cuasing the player to reset their position when touching a collision zone. The size must be 11x11, or else the player can walk on water. Its also possible to split the shape spawned by water and hazards, but this requires some adjustment.
+Additionally, for every tile marked as water or hazard, a 11x11 collision shape is spawned on them, connecting to the player, causing the player to reset their position when touching a collision zone. The size must be 11x11, or else the player can walk on water. It's also possible to split the shape spawned by water and hazards, but this requires some adjustment.
 
 ## Hierarchy of Tiles
-It should also be noted, that tiles follow a hierarchy, as every grid square can only belong to one type. Thus types follows a hierarchy, where lower ranked types are overwritten: `FORBIDDEN` > `ALLOWED` > `SHALLOW` > `SIDE` > `BOTTOM`.
+It should also be noted that tiles follow a hierarchy, as every grid square can only belong to one type. Thus, types follow a hierarchy, where lower ranked types are overwritten: `FORBIDDEN` > `ALLOWED` > `SHALLOW` > `SIDE` > `BOTTOM`.
 
 
 ## Reset and Go Back
-Finally, we would like to reset all animals or return to a previous layout. This is essentially done with save states. In essence, we save the starting grid, and then whenever we change the grid we save the previous version in a list of safe states and track in which state we are. Because having an infinite amount of save states would be a problem, both in implementation and because of memory, we are limited to 10 save states. Here is the reset:
+Finally, we would like to reset all animals or return to a previous layout. This is essentially done with save states. In essence, we save the starting grid, and then whenever we change the grid, we save the previous version in a list of safe states and track in which state we are. Because having an infinite amount of save states would be a problem, both in implementation and because of memory, we are limited to 10 save states. Here is the reset:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/3b248858-a5dd-4d11-aabd-0a884d75d4c5)
 
-When we want to reset we simply empty the list of safe states and then return to the saved start grid. Going back one step is much harder and done as follows:
+When we want to reset, we simply empty the list of safe states and then return to the saved start grid. Going back one step is much harder and done as follows:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/da40d8e6-2ae2-4d6d-9f7a-a5f1af891f30)
 
-When we want to get the previous state we simply call it from the list of saved states, importantly we have some fail-safes here to avoid wrong calls. These both work fine, but currently if one has returned to the maximum amount of previous states it can go no further. This might not be optimal. It might be worth trying to see if more save states slow down the game too much.
+When we want to get the previous state, we simply call it from the list of saved states, importantly we have some fail-safes here to avoid wrong calls. These both work fine, but currently if one has returned to the maximum amount of previous states, it can go no further. This might not be optimal. It might be worth trying to see if more save states slow down the game too much.
 
 ## Swap between Grid and Jump
-To prevent the player from cheating and starting to walk around while continuing building, there a two modes separated from one another. One is the "drag-mode" for building, where walking is not allowed, and "fox-mode", where the jump-and-run part begins and building is not allowed. The mode we are in is saved via variables in a global script, and gets toggles fairly easily:
+To prevent the player from cheating and starting to walk around while continuing building, there are two modes separated from one another. One is the "drag-mode" for building, where walking is not allowed, and "fox-mode", where the jump-and-run part begins, and building is not allowed. The mode we are in is saved via variables in a global script, and gets toggles fairly easily:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/8ae19594-ba7a-4609-94c5-8ea91541dd6b)
 
 Note that in "fox mode", the reset and last_stage buttons are hidden, to signal to the player that building is not allowed and prevent them from even trying.
 
 ## Player
-The player follows the general jump-and-run script with the space bar for jumping, a for walking left and d for walking right. Colliding with a grid cell of the type water or hazard will reset the player to its starting position, same for changing to "drag-mode".
+The player follows the general jump-and-run script with the spacebar for jumping, "a" for walking left and "d" for walking right. Colliding with a grid cell of the type water or hazard will reset the player to its starting position, same for changing to "drag-mode".
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/26a273ae-a031-4c48-ae16-b32dedfe5605)
 
@@ -141,7 +141,7 @@ While the coyote timer is still running, jumping is still allowed:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/1a976e9b-f6b2-4aeb-9135-9acf1d176c51)
 
-But when the coyote timer runs out, it sents a signal to the script to end the coyote time:
+But when the coyote timer runs out, it sends a signal to the script to end the coyote time:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/d2e3661c-ecc7-4605-9c61-e3541540824a)
 
