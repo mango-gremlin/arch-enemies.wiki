@@ -7,16 +7,72 @@ Arch Enemies is a bridge building puzzle game where a fox tries to bridge the di
 
 # Sections
 
-## Game Design
-For each part of the game there are sections explaining the game design (and implementation?? Or is that the docs. Correct this if its wrong).
+## 00 Playtest
+Quick summary of our playtest, how it went, what we implemented.
 
-- Game Loop - general overview over the game loop elements
-- Bridges - explanation of Bridge building mechanics
-- Overworld Navigation - explanation of how to navigate overworld & the resource management system
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/00-Playtest)
 
-- Story - the story of the game
+## 01 Game Loop
+What does our game loop consist of? Explanation of Core/Primary, Secondary, Tertiary Gameplay Loop.
 
-## Current Project Structure (roughly)
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/01-Game-Loop)
+
+### 01.01 Planned Levels
+What levels we had planned and which we implemented. What were the thoughts behind each level design.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/01.01-Planned-Levels)
+
+## 02 Bridge Building
+What are the mechanics of the Bridge levels, how do the different animals/elements like hazards work and interact.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/02-Bridge-Building)
+
+## 03 Bridge Implementation
+Implementation of the drag and drop using Godot built-in functions and how the Rules for the game were implemented.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/03-Bridge-Implementation)
+
+## 04 Overworld Navigation
+How to create different elements in the overworld, like Bridges, NPCs and items and how to set them up so that they work with quests.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/04-Overworld-Navigation)
+
+### 04.01 Overworld Implementation
+How were the different systems for the overworld implemented, like Item Interactions, the dialogue system, how different types of dialogues are set up, how the bridge tracking system works, and how to assign levels to bridges. (Documentation)
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/04.01-Overworld-Implementation)
+
+## 05 Story
+Story overview, with the first part explaining the part of the game that was implemented (which items go with which animal, what quest are they connected to in-game, and how does the overworld look) and then some extra ideas and npcs, as well as characterisations of the NPCs.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/05-Story)
+
+## 06 Conventions
+Naming and coding conventions we agreed on.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/06-Conventions)
+
+## 07 Implementation
+Guide on how to structure our documentation.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/07-Implementation)
+
+## 08 Meeting Notes
+Highlights from our most important meetings can be found summarised here.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/08-Meeting-Notes)
+
+## 09 Final Presentation
+The plan for the final presentation is outlined here.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/09-%E2%80%90-Information-for-last-presentation)
+
+## 10 Speedrun Leaderboard
+During the playtest there were a couple of speedruns, which is why we set up a leaderboard.
+
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/10-Speedrun-Leaderboard)
+
+# Current Project Structure (roughly)
 
 ```
 .
@@ -51,7 +107,7 @@ For each part of the game there are sections explaining the game design (and imp
     └── project.godot
 ```
 
-# (no longer) <<-- IMPORTANT -->> 
+# (old) manual Save File management
 
 As the **save-management** is still under construction and we are likely going to change and enhance it, it is necessary to **delete the local save file after fetching a new release**. 
 
