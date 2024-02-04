@@ -43,7 +43,7 @@ How were the different systems for the overworld implemented, like Item Interact
 Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/04.01-Overworld-Implementation)
 
 ## 05 Story
-Story overview, with the first part explaining the part of the game that was implemented (which items go with which animal, what quest are they connected to in-game, and how does the overworld look) and then some extra ideas and npcs, as well as characterisations of the NPCs.
+Story overview, with the first part explaining the part of the game that was implemented (which items go with which animal, what quest are they connected to in-game, and how does the overworld look) and then some extra ideas and NPCs, as well as characterisations of the NPCs.
 
 Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/05-Story)
 
