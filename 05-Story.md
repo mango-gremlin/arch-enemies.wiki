@@ -73,15 +73,15 @@ If the game remains small, this is the main island
 	- finds out that the beavers are sick
 - fox needs to solve food problem so the animals make up
 	- ex. find in overworld
-	- or get up tree to get a hazlenut -> see below
+	- or get up tree to get a hazelnut -> see below
 
 *When you arrive at the island*
 - grandfather longlegs says all the animals destroyed nets by trampling
-- ol' nutter says it was the frogs!! but no one believes them, and whoever doesnt believe them must be also in on it
-- deer: someone do something about this flood, "stop being so useless" to the other animals, doesnt want antlers to get wet
+- ol' nutter says it was the frogs!! but no one believes them, and whoever doesn't believe them must be also in on it
+- deer: someone do something about this flood, "stop being so useless" to the other animals, doesn't want antlers to get wet
 - toadally anonymous, every time someone says something, chimes in and makes it worse
 	- needs to laugh suspiciously (hehehehehehe) 
-	- spider: yeah evreyone's trampling especially this big deer
+	- spider: yeah everyone's trampling especially this big deer
 	- squirrel: fear mongering abt snake
 	- deer: did u know the spiders want to build their new nest between your antlers?
 
@@ -96,7 +96,7 @@ after cutscene
 
 ##### Ol‘ Nutter
 - **Occupation**: Conspiracy Theorist, Nutjob
-- **Personality**: Insane, paranoid, literally nuts. After recruitement, calls every other animal a potential double-agent for the frogs, is actually completely right about Toadally Anonymous. 
+- **Personality**: Insane, paranoid, literally nuts. After recruitment, calls every other animal a potential double-agent for the frogs, is actually completely right about Toadally Anonymous. 
 - **Recruitment**: Needs to be convincing that the whole frog/beaver situation is *the* conspiracy to be concerned about. Either through perfect dialogue choices or quest.
 - **Quest**: Find evidence of the conspiracy
 	- small puzzle in low water, lots of frogs there. Item is some note of frog A to frog B
@@ -104,7 +104,7 @@ after cutscene
 ##### Courier Ratatosk, or Courier of the Ratatosk Express
 - **Occupation**: Courier, brings messages from animals to each other
 - **Personality**: Prone to panic, always in a hurry, but always wants to be helpful
-- **Recruitment**: When mentioning the beavers, panicks and realizes done letters to them are overdue. You can help deliver some letters, then it will join you.
+- **Recruitment**: When mentioning the beavers, panics and realizes done letters to them are overdue. You can help deliver some letters, then it will join you.
 - **Quest**: Deliver letters (speak to) 2 animals, including snake.
 - **Note**: Based on Ratatoskr, squirrel in norse mythology that carries messages/gossip from Nidhoggr to the Eagles on Yggdrasil. Name can be changed ofc
 
@@ -120,7 +120,7 @@ after cutscene
 ##### Marshal Marmot
 - **Occupation**: Ruler of a large squirrel nest (Dreyvian Republic), Marshal of some tree squirrels
 - **Personality**: Arrogant, think itself a genius beyond compare. Paranoid that other animals will invade its republic
-- **Recruitment**: Offers to lend some "troops" (squirrels) as reinforments for the fox's army, but only after being conviced of the serious threat the frogs pose to his republic. Other squirrels can hide in trees, but the marmot will have its "palace" flooded. After dialogue, needs its Quest fulfilled
+- **Recruitment**: Offers to lend some "troops" (squirrels) as reinforments for the fox's army, but only after being convinced of the serious threat the frogs pose to his republic. Other squirrels can hide in trees, but the marmot will have its "palace" flooded. After dialogue, needs its Quest fulfilled
 - **Quest**: Prove your worth by completing one major bridging. 
 - **Note**: Marmots are technically squirrels, and the sound similar to Marmont (French General), hence the name
 
@@ -130,7 +130,7 @@ after cutscene
 Names: Louis Venison, Buck Sourdoe, Comet Starbucks - or some antler themed noble name
 
 Personality: 
-- Aloof, Narcissitic, 
+- Aloof, Narcissistic, 
 - Ignorant towards the small animals problems, 
 - very concerned about their antlers 
 
