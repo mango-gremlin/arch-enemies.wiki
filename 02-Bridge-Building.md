@@ -1,6 +1,6 @@
 # Animals / Building Blocks
 - each animal has one property
-- you can place blocks adjacant to both shores, obstacles and all animals
+- you can place blocks adjacent to both shores, obstacles and all animals
 - you can only place animals on top of each other (barring special property)
 - animals can be rotated by 90 degrees
 
