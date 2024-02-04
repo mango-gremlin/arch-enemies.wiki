@@ -4,11 +4,11 @@ Instead of using a loose system, where a grid is the back but not actually a nod
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/daffe1be-1fc7-4a52-ab63-30ad08e13f45)
 
 
-Essentially every node grows out of the Grid, which is a TileMap. Even the player is part of the grid. Essentially the grid serves as the gatekeeper tracking what is happening within the level. Therefore, let's examine how we set up a level. On ready we call:
+Essentially every node grows out of the grid, which is a tilemap. Even the player is part of the grid. Essentially the grid serves as the gatekeeper tracking what is happening within the level. Therefore, let's examine how we set up a level. On ready we call:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/544a1a78-4e7b-402b-b81e-535a5f9a9ab8)
 
-The first part initialized the save states, they are not immediately important. Afterwards, we initialize the actual grid. With the nested for loop. At this point, it is important to speak about the structure of the TileMap and our Grid Array. All 2-dimensional objects are addressed in Godot in the following way:
+The first part initialized the save states, they are not immediately important. Afterwards, we initialize the actual grid. With the nested for loop. At this point, it is important to speak about the structure of the tilemap and our grid array. All 2-dimensional objects are addressed in Godot in the following way:
 
 <img width="297" alt="map" src="https://github.com/mango-gremlin/arch-enemies/assets/65815628/294b2e52-e265-48a5-8847-b516cdef38e6">
 
@@ -16,7 +16,7 @@ Essentially the top-left corner is `(0, 0)` and from there x and y increase as y
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/6debebd4-95d4-4f67-bb8a-b1f7976c2c9b)
 
-This enum lists all the types of square tiles we intend to use. It is important to note, that the TileMap is not at all changed by this. This is only an internal representation of the Grid. Besides the general layout like the ground and water, which is drawn in the editor, all other zones are filled in automatically with the appropriate tiles, like this for the spider:
+This enum lists all the types of square tiles we intend to use. It is important to note, that the tilemap is not at all changed by this. This is only an internal representation of the grid. Besides the general layout like the ground and water, which is drawn in the editor, all other zones are filled in automatically with the appropriate tiles, like this for the spider:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/2810d79d-b22c-461e-858f-6cdeb6124e88)
 
@@ -31,7 +31,7 @@ The last one can prove difficult to handle, so let's look at a non-trivial examp
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/4740f0e6-7209-43fc-808b-cb3d29813239)
 
-This is tile set for the Deer. We can see that the deer exist in a 4x4 grid. It has the ID 10 in the Atlas, if we know want to select a square in the TileMap we write `set_cell(0, Vector2i(x, y), 10, Vector2i(a, b))` where `(a, b)` is the Tile we want. The Tile set is also ordered like the Grid, meaning if you want the right antlers you will have to select `(3, 0)`. 
+This is tile set for the Deer. We can see that the deer exist in a 4x4 grid. It has the ID 10 in the Atlas, if we know want to select a square in the tilemap we write `set_cell(0, Vector2i(x, y), 10, Vector2i(a, b))` where `(a, b)` is the tile we want. The tile set is also ordered like the grid, meaning if you want the right antlers you will have to select `(3, 0)`. 
 
 This should explain how we generate and then fill the grid.
 
@@ -73,7 +73,7 @@ Here we use the data to identify what animal we have. Then, using the current mo
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/b7b1a16c-a81f-48d5-95e6-3c7259034cd7)
 
-It is a bit difficult to understand what is happening here if one is not used to the grid. In essence, we start from the bottom corner of the tile-map of the Deer and check each square to see if it is empty (i.e. AIR). Additionally, every bottom tile of the animal needs to be in ALLOWED or SHALLOW, any other tile can't be in a forbidden entity type. Because the Deer is not a full 4x4 grid we also have to define squares which are allowed to be filled within the grid, for that we use the is_allowed array. If any grid cell we are about is not empty or if the grid cell we are on is not ALLOWED, we return false. The functions for the spider and snake are similar, but a bit simpler, because they do not have vacant cells in their sprite.
+It is a bit difficult to understand what is happening here if one is not used to the grid. In essence, we start from the bottom corner of the tilemap of the Deer and check each square to see if it is empty (i.e. AIR). Additionally, every bottom tile of the animal needs to be in ALLOWED or SHALLOW, any other tile can't be in a forbidden entity type. Because the Deer is not a full 4x4 grid we also have to define squares which are allowed to be filled within the grid, for that we use the is_allowed array. If any grid cell we are about is not empty or if the grid cell we are on is not ALLOWED, we return false. The functions for the spider and snake are similar, but a bit simpler, because they do not have vacant cells in their sprite.
 
 Once we hover the cursor over a legal cell we can drop the animal, this is the `drop_data()` function:
 
@@ -84,7 +84,7 @@ As you can see this function doesn't actually do much. Which is the point. Most 
 And with that, we can drag animals into cells. Currently, there is no limit to how often we can drag. This is however fairly easy to implement with an additional condition at the beginning.
 
 ## Hide and Unhide placement-relevant Zones (`FORBIDDEN`, `ALLOWED`, `SIDE`, `BOTTOM`, `SHALLOW`)
-We only want to display placement-relevant zones during the dragging. This is actually fairly simple. As you might have noticed we send a signal whenever we are dragging and also when we stop dragging. This signal is then received by a function in the Grid. This looks as follows for the hiding:
+We only want to display placement-relevant zones during the dragging. This is actually fairly simple. As you might have noticed we send a signal whenever we are dragging and also when we stop dragging. This signal is then received by a function in the grid. This looks as follows for the hiding:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/7dfcc07a-bd50-4843-858e-0b4ecfcdf0a3)
 
