@@ -33,7 +33,7 @@ The last one can prove difficult to handle, so let's look at a non-trivial examp
 
 This is tile set for the Deer. We can see that the deer exist in a 4x4 grid. It has the ID 10 in the Atlas, if we know want to select a square in the TileMap we write `set_cell(0, Vector2i(x, y), 10, Vector2i(a, b))` where `(a, b)` is the Tile we want. The Tile set is also ordered like the Grid, meaning if you want the right antlers you will have to select `(3, 0)`. 
 
-This should explain how we generate and the fill the grid.
+This should explain how we generate and then fill the grid.
 
 ## Dragging Animals
 Dragging Animals is the hardest part. Godot has a built-in drag-and-drop function that is somewhat tedious to work with, however, it is what we have, so we will work with it. To get a basic intuition I recommend the following video: 
@@ -43,7 +43,9 @@ https://www.youtube.com/watch?v=dZYlwmBCziM
 It cannot replace trial-and-error but gives an intuition. Still, let's repeat the basics. We have three functions:
 
 get_drag_data(): This, upon clicking the object, collects all the relevant data
+
 can_drop_data(): This check continuously if the cursor is over a valid place to drop
+
 drop_data(): This actually transfers the data into the object beneath
 
 Finally, it is important to note that drag-and-drop only works if all the nodes are control nodes and all have the script attached. This leads to the following structure within the tree:
@@ -58,6 +60,7 @@ After checking for the right conditions and if the inventory still contains the 
 First, we need to send a signal to get the current grid. This is send to the parent "Grid" which just transfers the current grid, which is then saved. Secondly, we have to signal that we are currently dragging, this shows the forbidden and allowed zones, more on that later. Then we have to collect the data we have to store. 
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/b6351657-c35f-4e97-84f6-9856cfa3c190)
+
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/a978fa36-4a76-4bc7-9449-42ab8a7c8342)
 
 We store two things, the texture of our TRect and its Tooltip. We use the Tooltop to identify which animal we have. Because this identifier is a String we have to be careful in defining it precisely. With the texture and the animal information, we can create the Preview. The Preview is the image displayed while dragging. That's about it for the get_drag_data. There is currently not much we need to know, but we can expand this in the future if the need arises.
@@ -70,7 +73,7 @@ Here we use the data to identify what animal we have. Then, using the current mo
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/b7b1a16c-a81f-48d5-95e6-3c7259034cd7)
 
-It is a bit difficult to understand what is happening here if one is not used to the grid. In essence, we start from the bottom corner of the tile-map of the Deer and check each square to see if it is empty (i.e. AIR). Additionally, every bottom tile of the animal needs to be in ALLOWED or SHALLOW, any other tile can't be in a forbidden entity type. Because the Deer is not a full 4x4 grid we also have to define squares which are allowed to be filled within the grid, for that we use the is_allowed array. If any grid cell we are about it not empty or the if the grid cell we are on is not ALLOWED, we return false. The functions for the spider and snake are similar, but a bit simpler, because they do not have vacant cells in their sprite.
+It is a bit difficult to understand what is happening here if one is not used to the grid. In essence, we start from the bottom corner of the tile-map of the Deer and check each square to see if it is empty (i.e. AIR). Additionally, every bottom tile of the animal needs to be in ALLOWED or SHALLOW, any other tile can't be in a forbidden entity type. Because the Deer is not a full 4x4 grid we also have to define squares which are allowed to be filled within the grid, for that we use the is_allowed array. If any grid cell we are about is not empty or if the grid cell we are on is not ALLOWED, we return false. The functions for the spider and snake are similar, but a bit simpler, because they do not have vacant cells in their sprite.
 
 Once we hover the cursor over a legal cell we can drop the animal, this is the `drop_data()` function:
 
@@ -106,8 +109,7 @@ It should also be noted, that tiles follow a hierarchy, as every grid square can
 
 
 ## Reset and Go Back
-Finally, we would like to reset all animals or return to a previous layout. This is essentially done with save states. In essence, we save the starting grid, and then whenever we change the grid we save the previous version in a list of safe states and track in which state we are. Because having an infinite amount of save states would be a problem, both
-in implementation and because of memory, we are limited to 10 save states. Here is the reset:
+Finally, we would like to reset all animals or return to a previous layout. This is essentially done with save states. In essence, we save the starting grid, and then whenever we change the grid we save the previous version in a list of safe states and track in which state we are. Because having an infinite amount of save states would be a problem, both in implementation and because of memory, we are limited to 10 save states. Here is the reset:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/3b248858-a5dd-4d11-aabd-0a884d75d4c5)
 
@@ -115,21 +117,22 @@ When we want to reset we simply empty the list of safe states and then return to
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/da40d8e6-2ae2-4d6d-9f7a-a5f1af891f30)
 
-When we want to get the previous state we simply call it from the list of saved states, importantly we have some fail-safes here to avoid wrong calls. These both work fine, but currently if one has returned to the maximum amount of previous states it can go no further. This might not be optimal. It might be worth trying to see if more save states slow down the game to much.
+When we want to get the previous state we simply call it from the list of saved states, importantly we have some fail-safes here to avoid wrong calls. These both work fine, but currently if one has returned to the maximum amount of previous states it can go no further. This might not be optimal. It might be worth trying to see if more save states slow down the game too much.
 
 ## Swap between Grid and Jump
-To prevent the player from cheating and starting to walk around while continue building, there a two modes separated from one another. One is the "drag-mode" for building, where walking is not allowed, and "fox-mode", where the jump-and-run part begins and building is not allowed. The mode we are in is saved via variables in a global script, and gets toggles fairy easily:
+To prevent the player from cheating and starting to walk around while continuing building, there a two modes separated from one another. One is the "drag-mode" for building, where walking is not allowed, and "fox-mode", where the jump-and-run part begins and building is not allowed. The mode we are in is saved via variables in a global script, and gets toggles fairly easily:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/8ae19594-ba7a-4609-94c5-8ea91541dd6b)
 
 Note that in "fox mode", the reset and last_stage buttons are hidden, to signal to the player that building is not allowed and prevent them from even trying.
 
 ## Player
-The player follows the general jump-and-run script with the space-bar for jumping, a for walking left and d for walking right. Colliding with a grid cell of the type water or hazard will reset the player to its starting position, same for changing to "drag-mode".
+The player follows the general jump-and-run script with the space bar for jumping, a for walking left and d for walking right. Colliding with a grid cell of the type water or hazard will reset the player to its starting position, same for changing to "drag-mode".
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/26a273ae-a031-4c48-ae16-b32dedfe5605)
 
 Besides the expected functions like walking, jumping, falling and detecting collisions, the player gets a grace period before falling, called "coyote time", where jumping is still allowed.
+
 In detail, when leaving a floor tile and basically starting to fall, the coyote timer starts for a set period of frames:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/09dfb897-d240-4322-bee1-a8d18774bc52)
@@ -159,7 +162,6 @@ There are three buttons for the player to choose from. It's possible to either
 - or just look at the player's solution, if the wish to adjust it comes up. As you can see it's basically the same code as for the retry button, but doesn't reset the grid and animal positions:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/cf3db042-8e02-4ceb-ac7c-bc77daeefa14)
-
 
 
 ## Rotation and Mirror
