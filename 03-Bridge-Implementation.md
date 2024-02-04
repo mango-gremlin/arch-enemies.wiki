@@ -12,7 +12,7 @@ The first part initalized the save states, they are not immediately important. A
 
 <img width="297" alt="map" src="https://github.com/mango-gremlin/arch-enemies/assets/65815628/294b2e52-e265-48a5-8847-b516cdef38e6">
 
-Essentially the top-left corner is (0, 0) and from there x and y increase as you go right and down respectively. That means the bottom of what we are addressing has high numbers. Our grid breaks down the screen into 10x10 squares since our window is (1152, 648) we have a (115, 65) grid, if we want the bottom right square we address (115, 65) not (115, 0) as it would be in the coordinate system conventionally used. This should explain what the nested for-loop does. It assigns into the grid what each square represents, for that we use an ENUM:
+Essentially the top-left corner is `(0, 0)` and from there x and y increase as you go right and down respectively. That means the bottom of what we are addressing has high numbers. Our grid breaks down the screen into 10x10 squares since our window is `(1152, 648)` we have a `(115, 65)` grid, if we want the bottom right square we address `(115, 65)` not `(115, 0)` as it would be in the coordinate system conventionally used. This should explain what the nested for-loop does. It assigns into the grid what each square represents, for that we use an ENUM:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/6debebd4-95d4-4f67-bb8a-b1f7976c2c9b)
 
@@ -31,7 +31,7 @@ The last one can prove difficult to handle, so let's look at a non-trivial examp
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/4740f0e6-7209-43fc-808b-cb3d29813239)
 
-This is tile set for the Deer. We can see that the deer exist in a 4x4 grid. It has the ID 10 in the Atlas, if we know want to select a square in the TileMap we write set_cell(0, Vector2i(x, y), 10, Vector2i(a, b)) where (a, b) is the Tile we want. The Tile set is also ordered like the Grid, meaning if you want the right antlers you will have to select (3, 0). 
+This is tile set for the Deer. We can see that the deer exist in a 4x4 grid. It has the ID 10 in the Atlas, if we know want to select a square in the TileMap we write `set_cell(0, Vector2i(x, y), 10, Vector2i(a, b))` where `(a, b)` is the Tile we want. The Tile set is also ordered like the Grid, meaning if you want the right antlers you will have to select `(3, 0)`. 
 
 This should explain how we generate and the fill the grid.
 
@@ -62,7 +62,7 @@ First, we need to send a signal to get the current grid. This is send to the par
 
 We store two things, the texture of our TRect and its Tooltip. We use the Tooltop to identify which animal we have. Because this identifier is a String we have to be careful in defining it precisely. With the texture and the animal information, we can create the Preview. The Preview is the image displayed while dragging. That's about it for the get_drag_data. There is currently not much we need to know, but we can expand this in the future if the need arises.
 
-Now we need to define the can_drop_data() function:
+Now we need to define the `can_drop_data()` function:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/d88fe58b-8894-4e00-a2a5-cde7c95dfe49)
 
@@ -72,7 +72,7 @@ Here we use the data to identify what animal we have. Then, using the current mo
 
 It is a bit difficult to understand what is happening here if one is not used to the grid. In essence, we start from the bottom corner of the tile-map of the Deer and check each square to see if it is empty (i.e. AIR). Additionally, every bottom tile of the animal needs to be in ALLOWED or SHALLOW, any other tile can't be in a forbidden entity type. Because the Deer is not a full 4x4 grid we also have to define squares which are allowed to be filled within the grid, for that we use the is_allowed array. If any grid cell we are about it not empty or the if the grid cell we are on is not ALLOWED, we return false. The functions for the spider and snake are similar, but a bit simpler, because they do not have vacant cells in their sprite.
 
-Once we hover the cursor over a legal cell we can drop the animal, this is the drop_data() function:
+Once we hover the cursor over a legal cell we can drop the animal, this is the `drop_data()` function:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/ec0be3fd-7663-4e64-9f1a-197cda28941a)
 
@@ -80,14 +80,30 @@ As you can see this function doesn't actually do much. Which is the point. Most 
 
 And with that, we can drag animals into cells. Currently, there is no limit to how often we can drag. This is however fairly easy to implement with an additional condition at the beginning.
 
-## Hide and Un-Hide ALLOWED and FORBIDDEN Zones
-We only want to display FORBIDDEN and HIDDEN zones during the dragging. This is actually fairly simple. As you might have noticed we send a signal whenever we are dragging and also when we stop dragging. This signal is then received by a function in the Grid. This looks as follows for the hiding:
+## Hide and Unhide placement-relevant Zones (`FORBIDDEN`, `ALLOWED`, `SIDE`, `BOTTOM`, `SHALLOW`)
+We only want to display placement-relevant zones during the dragging. This is actually fairly simple. As you might have noticed we send a signal whenever we are dragging and also when we stop dragging. This signal is then received by a function in the Grid. This looks as follows for the hiding:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/7dfcc07a-bd50-4843-858e-0b4ecfcdf0a3)
 
 Which at this point is just making every found cell of these types invisible. The same is true for the unhiding, which just colours a cell:
 
 ![grafik](https://github.com/mango-gremlin/arch-enemies/assets/57258671/ffdf7a7e-2d2b-4616-a08c-66b28ed12609)
+
+## Assign initial zones
+When the grid is first inititalized, it checks every square if its placement relevant. This includes:
+- `HAZARD`: Checks if tile is in the tileset for hazards, then adds it to `FORBIDDEN`.
+- `ALLOWED`: Checks if tile is in the tileset for ground tiles, and the tile above it not in any tileset, or decoration, then assigns the above grid square to `ALLOWED`.
+- `SIDE`: Checks if the tile is in the tileset for ground tiles, and the tile to the left/right is not in any tileset, or decoration, then assigns the left/right grid square to `SIDE`.
+- `BOTTOM`: Checks if the tile is in the tileset for ground tiles, and the tile under it is not in any tileset, or decoration, then assings the bottom grid square to `BOTTOM`.
+- `SHALLOW`: Checks if the tile is in the tileste for water tiles, and the tile above is is not in any tileset, or decoration, and the tileset below is in the ground tileset. Then assigns the current square to `SHALLOW`. 
+
+As we also want to prevent the player starting inside an animal, we must assign the tiles surrounding the player to FORBIDDEN, which is also done during the `_ready()` function. As this requires converting pixels to grid squares, this is sometimes slightly inaccurate to the expected result. The only solution to this problem and dragging the fox in the editor to a better spot. 
+
+Additionally, for every tile marked as water or hazard, a 11x11 collision shape is spawned on them, connecting to the player, cuasing the player to reset their position when touching a collision zone. The size must be 11x11, or else the player can walk on water. Its also possible to split the shape spawned by water and hazards, but this requires some adjustment.
+
+## Hierarchy of Tiles
+It should also be noted, that tiles follow a hierarchy, as every grid square can only belong to one type. Thus types follows a hierarchy, where lower ranked types are overwritten: `FORBIDDEN` > `ALLOWED` > `SHALLOW` > `SIDE` > `BOTTOM`.
+
 
 ## Reset and Go Back
 Finally, we would like to reset all animals or return to a previous layout. This is essentially done with save states. In essence, we save the starting grid, and then whenever we change the grid we save the previous version in a list of safe states and track in which state we are. Because having an infinite amount of save states would be a problem, both
