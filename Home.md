@@ -69,8 +69,11 @@ Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/09-%E2%80
 
 ## 10 Speedrun Leaderboard
 During the playtest there were a couple of speedruns, which is why we set up a leaderboard.
-
 Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/10-Speedrun-Leaderboard)
+
+## 11 Sound Implementation
+How the current sound implementation works, how to add or change existing sounds, and which improvements can be made to the current system.
+Can be found [here](https://github.com/mango-gremlin/arch-enemies/wiki/11-Sound-Implementation)
 
 # Current Project Structure (roughly)
 
